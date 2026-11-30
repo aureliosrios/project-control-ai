@@ -51,7 +51,8 @@ export function validarCatalogo(catalogo, publicDir = path.join(root, 'public'))
         check(['cyan', 'blue', 'orange'].includes(curso.colorKey), `${id}: tema de color desconocido`);
         check(/^S\/\.?\s*\d+(\.\d{2})?$/.test(curso.precioSoles), `${id}: precio en soles inválido`);
         if (!curso.cerrado) check(typeof curso.destacado === 'string' && !!curso.destacado.trim(), `${id}: falta destacado para convocatoria abierta`);
-        enlace(curso.hotmart, id, 'hotmart'); enlace(curso.paypal, id, 'paypal');
+        if (curso.hotmart !== undefined) enlace(curso.hotmart, id, 'hotmart');
+        enlace(curso.paypal, id, 'paypal');
         if (curso.brochure) enlace(curso.brochure, id, 'brochure');
       }
     }

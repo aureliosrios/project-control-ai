@@ -730,9 +730,11 @@ function FormacionContent() {
                           </div>
                           {curso.precioPaypal ? (
                             <div className="mt-2.5 flex flex-wrap gap-2 text-[11px]">
-                              <span className="px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-300 font-bold">
-                                Hotmart: {curso.precioHotmart || curso.precio}
-                              </span>
+                              {curso.hotmart && (
+                                <span className="px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-300 font-bold">
+                                  Hotmart: {curso.precioHotmart || curso.precio}
+                                </span>
+                              )}
                               <span className="px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-300 font-bold">
                                 PayPal: {curso.precioPaypal}
                               </span>
@@ -760,15 +762,17 @@ function FormacionContent() {
                             Ficha de Inscripción
                           </Link>
 
-                          <div className="grid grid-cols-2 gap-2 pt-1">
-                            <Link
-                              href={curso.hotmart}
-                              target="_blank"
-                              className="py-2.5 bg-orange-500/10 border border-orange-500/30 rounded-xl text-[10px] font-black text-orange-400 uppercase tracking-wider hover:bg-orange-500/20 text-center transition-all flex flex-col items-center justify-center"
-                            >
-                              <span>Hotmart</span>
-                              <span className="text-[9px] font-semibold text-orange-300/80">{curso.precioHotmart || curso.precio}</span>
-                            </Link>
+                          <div className={`grid ${curso.hotmart ? "grid-cols-2" : "grid-cols-1"} gap-2 pt-1`}>
+                            {curso.hotmart && (
+                              <Link
+                                href={curso.hotmart}
+                                target="_blank"
+                                className="py-2.5 bg-orange-500/10 border border-orange-500/30 rounded-xl text-[10px] font-black text-orange-400 uppercase tracking-wider hover:bg-orange-500/20 text-center transition-all flex flex-col items-center justify-center"
+                              >
+                                <span>Hotmart</span>
+                                <span className="text-[9px] font-semibold text-orange-300/80">{curso.precioHotmart || curso.precio}</span>
+                              </Link>
+                            )}
                             <Link
                               href={curso.paypal}
                               target="_blank"

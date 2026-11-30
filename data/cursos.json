@@ -138,6 +138,29 @@
       "colorKey": "orange",
       "cerrado": false,
       "registro": "Agentes de IA: Valorizaciones y Control de Obras con Last Planner y JSON"
+    },
+    {
+      "id": "S6",
+      "nombre": "Taller 4h: Cómo Crear tus Propios Agentes de IA con Cerebro Digital",
+      "precio": "$35.00 USD",
+      "precioSoles": "S/. 100",
+      "tag": "TALLER PRÁCTICO · 4 HORAS",
+      "destacado": "Taller Intensivo Sábado 12 de Diciembre 2026",
+      "desc": "Domina la ingeniería agéntica práctica en Codex, Claude Code y Antigravity. Aprende a controlar la aleatoriedad de la IA con márgenes deterministas, los 5 formatos clave (MD, JSON, YAML, TOML, HTML) y construye paso a paso tu propio Agente de Presupuestos S10 con Cerebro Digital y Excel con fórmulas vivas.",
+      "casoReal": "Construcción desde cero de un agente base y del Agente Reutilizable de Presupuestos S10 con Cerebro Digital, compuertas G1–G10 y exportación Excel con fórmulas vivas.",
+      "inicio": "Sábado 12 de Diciembre, 2026",
+      "fin": "Sábado 12 de Diciembre, 2026",
+      "horario": "Sábado 12 de Diciembre · 4 horas en vivo (Hora de Perú)",
+      "sesiones": "4h · Taller intensivo en vivo",
+      "link": "/inscripcion",
+      "brochure": "/brochures/Brochure_Taller_4h_Crear_Agentes_IA.pdf",
+      "hotmart": "https://pay.hotmart.com/K104218834V",
+      "paypal": "https://paypal.me/ProjectControlAI/35USD",
+      "precioHotmart": "$35.00 USD",
+      "precioPaypal": "$35.00 USD",
+      "colorKey": "blue",
+      "cerrado": false,
+      "registro": "Taller 4h: Cómo Crear tus Propios Agentes de IA"
     }
   ]
 }

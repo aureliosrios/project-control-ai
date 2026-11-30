@@ -17,6 +17,20 @@
         "title": "Sesión 02: Agentes de IA en Presupuesto y Cronograma de Obra (22/11/2026)",
         "desc": "Clase del domingo 22 de noviembre de 2026, de 3:00 p.m. a 6:00 p.m. (hora de Perú), del curso Agentes de IA: Presupuesto y Cronograma de Obra. Project Control AI.",
         "resources": []
+      },
+      {
+        "id": "V0iKOCSWdZM",
+        "num": "03",
+        "status": "OCULTA",
+        "title": "Sesión 03: Agentes de IA en Presupuesto y Cronograma de Obra (29/11/2026)",
+        "desc": "Clase del domingo 29 de noviembre de 2026, de 3:00 p.m. a 6:00 p.m. (hora de Perú), del curso Agentes de IA: Presupuesto y Cronograma de Obra. Project Control AI.",
+        "resources": [
+          {
+            "title": "Material 01: Creación de Presupuesto - Documentos, Cotizaciones y APUs S10 (ZIP)",
+            "type": "zip",
+            "url": "/manuales/Creacion_de_Presupuesto_Ses03.zip"
+          }
+        ]
       }
     ]
   },

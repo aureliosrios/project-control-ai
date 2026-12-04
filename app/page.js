@@ -277,7 +277,7 @@ export default function Home() {
 
               <div className="flex gap-2">
                 <Link
-                  href="https://youtu.be/weL9yLqdCHY"
+                  href="https://youtu.be/skWw6d2JAes"
                   target="_blank"
                   className="flex-1 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1 shadow-md hover:scale-[1.02]"
                   title="YouTube: Guía práctica para el manejo del agente"
@@ -409,7 +409,7 @@ export default function Home() {
 
               <div className="flex gap-2">
                 <Link
-                  href="https://youtu.be/NoaHRpYAzMc"
+                  href="https://youtu.be/rK4FQC59Ojc"
                   target="_blank"
                   className="flex-1 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1 shadow-md hover:scale-[1.02]"
                   title="YouTube: Guía práctica para el manejo del agente"
@@ -843,7 +843,7 @@ export default function Home() {
 
               <div className="flex gap-2">
                 <Link
-                  href="https://youtu.be/J8mG30iR-x0"
+                  href="https://youtu.be/9FqLHJgDC94"
                   target="_blank"
                   className="flex-1 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1 shadow-md hover:scale-[1.02]"
                   title="YouTube: Guía práctica para el manejo del agente"

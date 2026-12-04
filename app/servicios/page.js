@@ -880,6 +880,14 @@ function ServiciosContent() {
                                     </span>
                                   )}
                                 </div>
+                                <a
+                                  href={`https://www.youtube.com/watch?v=${agente.videoId}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-center text-xs font-bold text-red-300 hover:text-white underline underline-offset-2"
+                                >
+                                  Abrir directamente en YouTube ↗
+                                </a>
                               </div>
                             </div>
                           </div>
@@ -1152,6 +1160,15 @@ function ServiciosContent() {
                   allowFullScreen
                 />
               </div>
+
+              <a
+                href={`https://www.youtube.com/watch?v=${selectedVideo.videoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block px-4 py-3 text-center text-sm font-bold text-red-300 hover:text-white bg-slate-950 border-t border-white/10"
+              >
+                Abrir video en YouTube
+              </a>
 
               {selectedVideo.precioSoles && (
                 <div className="p-4 sm:p-5 bg-gradient-to-r from-emerald-950/80 via-slate-950 to-cyan-950/80 border-t border-emerald-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">

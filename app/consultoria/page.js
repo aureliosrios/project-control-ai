@@ -63,7 +63,7 @@ export default function Consultoria() {
               </div>
               <div className="flex items-start gap-2">
                 <span className="font-bold text-indigo-300 shrink-0">🌎 En Dólares:</span>
-                <span className="text-slate-300">Pago único seguro por PayPal.</span>
+                <span className="text-slate-300">PayPal ($35 USD) o Billetera Digital ($34 USD · $1 desc.).</span>
               </div>
             </div>
 
@@ -81,6 +81,9 @@ export default function Consultoria() {
               </a>
               <a href={consultoria.paypalUrl} target="_blank" rel="noopener noreferrer" className="block text-center text-xs text-cyan-300 hover:text-cyan-200 hover:underline py-1">
                 Pagar con PayPal ($35 USD) ↗
+              </a>
+              <a href="/pagos-internacionales?monto=34" target="_blank" rel="noopener noreferrer" className="block text-center text-xs text-emerald-300 hover:text-emerald-200 hover:underline py-1">
+                Billetera Digital Internacional ($34 USD · $1 desc.) ↗
               </a>
             </div>
           </article>
@@ -146,7 +149,7 @@ export default function Consultoria() {
       <section className="max-w-3xl mx-auto px-6 mt-20">
         <h2 className="text-2xl font-bold mb-6">Preguntas frecuentes</h2>
         {[
-          ["¿Cuáles son los medios de pago para la consultoría?", "Para pagos en soles la tarifa es de S/ 100 por hora y aceptamos cualquier medio de pago nacional (Yape, Plin, transferencias BCP, BBVA, Interbank, etc.). Para pagos en dólares la tarifa es de $35 USD por hora con pago único vía PayPal. Los 15 minutos iniciales de orientación son 100% gratuitos."],
+          ["¿Cuáles son los medios de pago para la consultoría?", "Para pagos en soles la tarifa es de S/ 100 por hora y aceptamos cualquier medio de pago nacional (Yape, Plin, transferencias BCP, BBVA, Interbank, etc.). Para pagos desde el extranjero la tarifa es de $35 USD por hora vía PayPal o $34 USD vía Billetera Digital (remesa internacional). Los 15 minutos iniciales de orientación son 100% gratuitos."],
           ["¿Cómo funciona la cotización de servicios a medida?", "Si requieres un entregable completo —como la elaboración de presupuestos, cronogramas en MS Project o Primavera P6, especificaciones técnicas, automatización en cotizaciones o un sistema de reportabilidad y control de obra—, nos escribes describiendo tu necesidad o enviando las bases para cotizarte formalmente según el alcance y tiempo estimado."],
           ["¿Puedo consultar por mi empresa o equipo de obra?", "Sí. Brindamos asesoría a profesionales independientes, contratistas, empresas supervisoras y equipos de gestión técnica."],
           ["¿Se resolverá todo en una hora?", "Para dudas puntuales o destrabar problemas técnicos específicos, 60 minutos suelen ser suficientes. Si el caso involucra mayor profundidad, podemos programar sesiones adicionales o migrar a una cotización por proyecto."],

@@ -220,7 +220,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -237,6 +237,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Planeamiento de Obra 4D y 5D por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -352,7 +361,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -369,6 +378,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Tipo S10 por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -484,7 +502,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -501,6 +519,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Tipo Presto por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -616,7 +643,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -633,6 +660,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Digitalización de Planos (PDF, PNG, JPG a DWG) por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -786,7 +822,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -803,6 +839,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente Automatizador de Metrados (Planos DWG a Excel) — [Genérico / Edificaciones y Habilitación Urbana] por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -918,7 +963,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -935,6 +980,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Ingesta Excel a Base de Datos S10 (SQL Server) por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -1050,7 +1104,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -1067,6 +1121,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Valorizaciones de Obra Pública (Perú) por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -1182,7 +1245,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -1199,6 +1262,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Estados de Pago (Valorización) - Obra Privada por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
@@ -1297,7 +1369,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
-                    <span><strong>Extranjero (PayPal):</strong> $25 USD</span>
+                    <span><strong>Extranjero:</strong> PayPal $25 · Billetera Digital $24</span>
                   </div>
                 </div>
               </div>
@@ -1314,6 +1386,15 @@ export default function Home() {
                 >
                   <span className="material-symbols-outlined text-sm">payment</span>
                   PayPal ($25)
+                </a>
+                <a
+                  href="/pagos-internacionales?monto=24"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="col-span-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                  Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
                   href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente Programador Gantt & VBA (MS Project) por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}

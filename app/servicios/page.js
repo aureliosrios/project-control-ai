@@ -816,25 +816,35 @@ function ServiciosContent() {
                               {/* Derecha: Botones de Acción (PayPal, Yape, WhatsApp, YouTube, TikTok) */}
                               <div className="flex flex-col gap-2.5 w-full lg:w-auto shrink-0 min-w-[280px]">
                                 {agente.precioSoles && (
-                                  <div className="grid grid-cols-2 gap-2">
-                                    <a
-                                      href={agente.paypalUrl}
+                                  <div className="space-y-2">
+                                    <div className="grid grid-cols-2 gap-2">
+                                      <a
+                                        href={agente.paypalUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5 shadow-md hover:scale-[1.02]"
+                                      >
+                                        <span className="material-symbols-outlined text-sm">payment</span>
+                                        PayPal ($25)
+                                      </a>
+                                      <a
+                                        href={`https://wa.me/51993147501?text=${encodeURIComponent(agente.whatsappMsg || `Hola Ing. Aurelio, deseo adquirir el ${agente.nombre} por Yape / Plin (S/ 70). Adjunto mi comprobante de pago al 51 993147501.`)}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5 shadow-md hover:scale-[1.02]"
+                                      >
+                                        <span className="material-symbols-outlined text-sm">phone_iphone</span>
+                                        Yape / Plin (S/ 70)
+                                      </a>
+                                    </div>
+                                    <Link
+                                      href="/pagos-internacionales?monto=24"
                                       target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5 shadow-md hover:scale-[1.02]"
+                                      className="w-full px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-[11px] uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5"
                                     >
-                                      <span className="material-symbols-outlined text-sm">payment</span>
-                                      PayPal ($25)
-                                    </a>
-                                    <a
-                                      href={`https://wa.me/51993147501?text=${encodeURIComponent(agente.whatsappMsg || `Hola Ing. Aurelio, deseo adquirir el ${agente.nombre} por Yape / Plin (S/ 70). Adjunto mi comprobante de pago al 51 993147501.`)}`}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5 shadow-md hover:scale-[1.02]"
-                                    >
-                                      <span className="material-symbols-outlined text-sm">phone_iphone</span>
-                                      Yape / Plin (S/ 70)
-                                    </a>
+                                      <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                                      Billetera Digital ($24 · $1 desc.) ↗
+                                    </Link>
                                   </div>
                                 )}
 
@@ -1180,7 +1190,7 @@ function ServiciosContent() {
                       Inversión: <span className="text-emerald-300 font-mono">{selectedVideo.precioSoles} PEN</span> ó <span className="text-cyan-300 font-mono">{selectedVideo.precioDolares}</span>
                     </p>
                     <p className="text-xs text-slate-300 mt-0.5">
-                      📱 <strong>Perú:</strong> Yape / Plin al <strong className="text-white">{selectedVideo.yape}</strong> · 💳 <strong>Extranjero:</strong> PayPal ({selectedVideo.precioDolares})
+                      📱 <strong>Perú:</strong> Yape / Plin al <strong className="text-white">{selectedVideo.yape}</strong> · 💳 <strong>Extranjero:</strong> PayPal ({selectedVideo.precioDolares}) ó Billetera Digital ($24 USD)
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
@@ -1193,6 +1203,14 @@ function ServiciosContent() {
                       <span className="material-symbols-outlined text-sm">payment</span>
                       PayPal ($25)
                     </a>
+                    <Link
+                      href="/pagos-internacionales?monto=24"
+                      target="_blank"
+                      className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-md"
+                    >
+                      <span className="material-symbols-outlined text-sm">account_balance_wallet</span>
+                      Billetera Digital ($24)
+                    </Link>
                     <a
                       href={`https://wa.me/51993147501?text=${encodeURIComponent(selectedVideo.whatsappMsg || `Hola Ing. Aurelio, deseo adquirir el ${selectedVideo.nombre} por Yape / Plin (S/ 70). Adjunto mi comprobante de pago.`)}`}
                       target="_blank"

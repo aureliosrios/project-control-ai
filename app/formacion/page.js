@@ -730,14 +730,14 @@ function FormacionContent() {
                           </div>
                           {curso.precioPaypal ? (
                             <div className="mt-2.5 flex flex-wrap gap-2 text-[11px]">
-                              {curso.hotmart && (
-                                <span className="px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-300 font-bold">
-                                  Hotmart: {curso.precioHotmart || curso.precio}
-                                </span>
-                              )}
                               <span className="px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-300 font-bold">
                                 PayPal: {curso.precioPaypal}
                               </span>
+                              {curso.precioBilletera && (
+                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">
+                                  Billetera Digital: {curso.precioBilletera}
+                                </span>
+                              )}
                             </div>
                           ) : null}
                           <p className="text-[11px] text-slate-400 mt-2">Acceso a clases en vivo, grabaciones y materiales de por vida.</p>
@@ -762,17 +762,7 @@ function FormacionContent() {
                             Ficha de Inscripción
                           </Link>
 
-                          <div className={`grid ${curso.hotmart ? "grid-cols-2" : "grid-cols-1"} gap-2 pt-1`}>
-                            {curso.hotmart && (
-                              <Link
-                                href={curso.hotmart}
-                                target="_blank"
-                                className="py-2.5 bg-orange-500/10 border border-orange-500/30 rounded-xl text-[10px] font-black text-orange-400 uppercase tracking-wider hover:bg-orange-500/20 text-center transition-all flex flex-col items-center justify-center"
-                              >
-                                <span>Hotmart</span>
-                                <span className="text-[9px] font-semibold text-orange-300/80">{curso.precioHotmart || curso.precio}</span>
-                              </Link>
-                            )}
+                          <div className="grid grid-cols-2 gap-2 pt-1">
                             <Link
                               href={curso.paypal}
                               target="_blank"
@@ -780,6 +770,14 @@ function FormacionContent() {
                             >
                               <span>PayPal</span>
                               <span className="text-[9px] font-semibold text-blue-300/80">{curso.precioPaypal || curso.precio}</span>
+                            </Link>
+                            <Link
+                              href={`/pagos-internacionales${curso.precioBilletera ? `?monto=${curso.precioBilletera.match(/\d+/)?.[0] || ""}` : ""}`}
+                              target="_blank"
+                              className="py-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-[10px] font-black text-emerald-400 uppercase tracking-wider hover:bg-emerald-500/20 text-center transition-all flex flex-col items-center justify-center"
+                            >
+                              <span>Billetera Digital</span>
+                              <span className="text-[9px] font-semibold text-emerald-300/80">{curso.precioBilletera || "$1 USD desc."}</span>
                             </Link>
                           </div>
 
@@ -929,15 +927,17 @@ function FormacionContent() {
                     </Link>
                   </div>
 
-                  <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5 group hover:border-orange-500/30 transition-all">
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5 group hover:border-emerald-500/30 transition-all">
                     <div className="flex items-center gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-400 font-black text-xs">HT</div>
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-black text-xs">BD</div>
                       <div>
-                        <p className="font-bold text-white text-xs md:text-sm">Hotmart</p>
-                        <p className="text-[10px] text-slate-500 uppercase tracking-widest">Checkout Seguro Multidivisa</p>
+                        <p className="font-bold text-white text-xs md:text-sm">Billetera Digital</p>
+                        <p className="text-[10px] text-slate-500 uppercase tracking-widest">Remesa Internacional ($1 USD desc.)</p>
                       </div>
                     </div>
-                    <span className="text-[9px] text-slate-400 font-black uppercase tracking-tighter">Checkout en tarjeta</span>
+                    <Link href="/pagos-internacionales" target="_blank" className="text-[10px] font-black text-emerald-400 border border-emerald-400/30 px-3.5 py-1.5 rounded-full hover:bg-emerald-400/10 transition-all">
+                      Ver Países
+                    </Link>
                   </div>
                 </div>
               </div>

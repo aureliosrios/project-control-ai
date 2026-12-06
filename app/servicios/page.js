@@ -852,15 +852,16 @@ function ServiciosContent() {
                                 </a>
 
                                 <div className="flex gap-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => setSelectedVideo(agente)}
+                                  <a
+                                    href={`https://www.youtube.com/watch?v=${agente.videoId}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="flex-1 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1 shadow-md hover:scale-[1.02]"
-                                    title="YouTube: Guía práctica para el manejo del agente"
+                                    title="Abrir video en YouTube"
                                   >
                                     <span className="material-symbols-outlined text-sm">play_circle</span>
                                     YouTube ({agente.duracionVideo})
-                                  </button>
+                                  </a>
 
                                   {agente.tiktokUrl ? (
                                     <Link
@@ -880,14 +881,13 @@ function ServiciosContent() {
                                     </span>
                                   )}
                                 </div>
-                                <a
-                                  href={`https://www.youtube.com/watch?v=${agente.videoId}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedVideo(agente)}
                                   className="text-center text-xs font-bold text-red-300 hover:text-white underline underline-offset-2"
                                 >
-                                  Abrir directamente en YouTube ↗
-                                </a>
+                                  Ver video aquí
+                                </button>
                               </div>
                             </div>
                           </div>

@@ -1277,7 +1277,7 @@ export default function Home() {
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                <strong>Entrada de datos:</strong> un presupuesto o cronograma en Excel o PDF, por ejemplo un export de Presto con análisis de precios unitarios. El agente lee metrados, APU, rendimientos y cuadrillas, calcula las duraciones (metrado ÷ rendimiento × cuadrillas) y propone la red de actividades con vínculos, desfases, hitos y plazo contractual, confirmando contigo la fecha de inicio y el calendario antes de exportar. <strong>Salida de datos:</strong> archivo nativo <em>.MPP</em> listo para abrir en Microsoft Project, módulo VBA (<em>.bas</em>), JSON validado con trazabilidad de cada dato y resumen con supuestos.
+                <strong>Entrada de datos:</strong> un presupuesto o cronograma en Excel o PDF, por ejemplo un export de Presto con análisis de precios unitarios. El agente lee metrados, APU y rendimientos, propone el número de cuadrillas, analiza un posible tren de trabajo y línea de balance, calcula las duraciones (metrado ÷ rendimiento × cuadrillas) y propone la red de actividades con vínculos, desfases, hitos y plazo contractual, confirmando contigo la fecha de inicio y el calendario antes de exportar. <strong>Salida de datos:</strong> libro Excel con fórmulas vivas que sustenta todo el cálculo de duraciones (metrado, rendimiento, cuadrillas propuestas, tren de trabajo y línea de balance), archivo nativo <em>.MPP</em> listo para abrir en Microsoft Project, módulo VBA (<em>.bas</em>), JSON validado con trazabilidad de cada dato y resumen con supuestos.
               </p>
 
               {/* Caja de Inversión y Medios de Pago */}

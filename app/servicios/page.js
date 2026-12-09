@@ -252,7 +252,7 @@ const agentesEspecializados = [
   {
     id: "agente-msproject",
     nombre: "Agente Programador Gantt & VBA (MS Project)",
-    especialidad: "Presupuesto con APU a Cronograma, Excel con Fórmulas Vivas (Tren de Trabajo y Línea de Balance) y .MPP",
+    especialidad: "Presupuesto y Metrados a Cronograma (.MPP), Tren de Trabajo / Línea de Balance, Recursos HH + Flat, Avance Valorizado y Curva S",
     tag: "MS PROJECT & VBA",
     estado: "Publicado en YouTube",
     precioSoles: "S/ 70",
@@ -270,8 +270,8 @@ const agentesEspecializados = [
     duracionVideo: "8 min",
     tiempoEntrega: "30 segundos",
     problema: "¿Vincular cientos de tareas una por una, calcular duraciones partida por partida con los rendimientos del APU, estimar cuadrillas y ajustar calendarios a mano en MS Project te toma días?",
-    solucion: "Entrada de datos: recibe un presupuesto o cronograma en Excel o PDF (por ejemplo, un export de Presto con análisis de precios unitarios). Lee metrados, APU y rendimientos, propone el número de cuadrillas, analiza un posible tren de trabajo y línea de balance, calcula las duraciones (metrado ÷ rendimiento × cuadrillas), propone la red de actividades con vínculos y desfases, hitos y plazo contractual, y confirma contigo la fecha de inicio y el calendario (días, turnos y feriados) antes de exportar.",
-    entregable: "Salida de datos: libro Excel con fórmulas vivas que sustenta el cálculo completo de duraciones (metrado, rendimiento, número de cuadrillas propuestas, análisis de tren de trabajo y línea de balance), archivo nativo .MPP listo para abrir en Microsoft Project, módulo VBA (.bas) para regenerar el cronograma, JSON validado con la trazabilidad de cada dato (hoja y celda de origen) y resumen en Markdown con supuestos y decisiones que cambian la programación.",
+    solucion: "Entrada de datos: recibe el presupuesto con APU (S10, Presto u otro en Excel/PDF) y/o la descripción o planilla de metrados por niveles, pisos o sectores según lo que necesites programar. Procesa el tren de trabajo, determina la velocidad de producción (Takt), dimensiona la cantidad de cuadrillas y calcula la línea de balance con recálculo y auditoría recursiva hasta cuadrar tren, cuadrillas, rendimientos y duraciones finales. Estima las vinculaciones (predecesoras, sucesoras y desfases/lags) según procesos constructivos típicos como sustento técnico, y extrae los recursos del APU para calcular las Horas-Hombre (HH) y el monto Material Flat por actividad —cuadrando exactamente el Costo Directo del presupuesto— para evaluar el impacto en recursos y costos ante cualquier ampliación o deducción de plazo.",
+    entregable: "Salida de datos: libro Excel de sustento con fórmulas vivas (metrados por sector, rendimientos, duraciones, red lógica con desfases, cuadrillas, línea de balance, auditoría de continuidad y desglose HH + Material Flat), libro Excel de Cronograma de Avance Valorizado y Curva S mensual (CD, PV y HH distribuidas en el tiempo), archivo nativo .MPP en Microsoft Project con recursos cargados, módulo VBA (.bas) para regenerar el cronograma y JSON validado con trazabilidad completa.",
     videoId: "qpL0cwAror4",
     tiktokUrl: "https://vt.tiktok.com/ZSpc9DUaf/",
     whatsappMsg: "Hola Ing. Aurelio, deseo adquirir el Agente Programador Gantt & VBA (MS Project) (S/ 70 PEN / $25 USD). Adjunto mi comprobante de pago."

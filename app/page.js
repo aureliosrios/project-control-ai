@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { consultoria } from "@/lib/oferta";
+import EjemplosPresupuestoLatam from "./components/EjemplosPresupuestoLatam";
 
 export const metadata = {
   title: "Project Control AI | Soluciones Agénticas y Flexibles para la Construcción",
@@ -15,7 +16,7 @@ const serviciosPrincipales = [
     icono: "smart_toy",
     color: "from-cyan-500/20 to-blue-500/10 border-cyan-500/30 text-cyan-400",
     badge: "Entregables en Segundos",
-    desc: "Agentes de IA autónomos que procesan tus planos (PDF, PNG, JPG a DWG/DXF), cronogramas y presupuestos. Generan en segundos visores 3D interactivos 4D/5D, metrados automáticos DWG a Excel, APUs tipo S10 y Presto en Excel, digitalización CAD a DWG, macros VBA en MS Project y redacción de EETT normadas sin la rigidez del software clásico.",
+    desc: "Agentes de IA autónomos que procesan tus planos (PDF, PNG, JPG a DWG/DXF), cronogramas y presupuestos. Generan en segundos visores 3D interactivos 4D/5D, metrados automáticos DWG a Excel, APUs Latam (S10 Perú y estándares por país) y Presto en Excel, digitalización CAD a DWG, macros VBA en MS Project y redacción de EETT normadas sin la rigidez del software clásico.",
     linkText: "Ver Soluciones Agénticas",
     linkHref: "/servicios?tab=agentes#agentes",
   },
@@ -329,7 +330,7 @@ export default function Home() {
                   Agente Destacado · Disponible Ahora
                 </span>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
-                  COSTOS & S10 · OPENPYXL
+                  COSTOS & LATAM · OPENPYXL
                 </span>
                 <span className="text-[10px] font-mono font-bold text-cyan-300 bg-cyan-950/60 px-2 py-1 rounded border border-cyan-800/40">
                   ⚡ 15 segundos
@@ -337,12 +338,17 @@ export default function Home() {
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase leading-tight">
-                Agente de Presupuestos & APU Tipo S10
+                Agente de Presupuestos & APU Latam (S10 Perú y estándares por país)
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Le proporcionas tus Expedientes Técnicos (PDF/Excel: Memoria, EETT, Metrados y Cotizaciones) y genera en segundos un <strong>Presupuesto profesional tipo S10 en Excel con fórmulas vivas</strong>, cálculo de APUs, desglose de gastos generales y fórmula polinómica conforme al D.S. 011-79-VC.
+                Genera el presupuesto con análisis de precios unitarios (APU) en Excel con fórmulas vivas, en el formato de cada país: <strong>Perú tipo S10</strong> y los estándares de <strong>Ecuador, Argentina, Chile, Bolivia, México y Guatemala</strong>, con las hojas, encabezados, estructura del APU, impuestos y reajuste propios de cada uno.</p>
+
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Funciona con la información que tengas: puedes partir <strong>solo con los metrados</strong> y obtener un presupuesto básico o genérico. Si además aportas el <strong>expediente técnico, la memoria descriptiva, las especificaciones y fichas técnicas, y cotizaciones de proveedores</strong>, el agente los usa como sustento: cuanta más información entregues, más consistentes serán los análisis de precios unitarios. No es obligatorio contar con el expediente completo.
               </p>
+
+              <EjemplosPresupuestoLatam />
 
               {/* Caja de Inversión y Medios de Pago */}
               <div className="p-4 sm:p-5 rounded-2xl bg-black/60 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-xl">
@@ -389,7 +395,7 @@ export default function Home() {
                   Billetera Digital ($24 · $1 desc.) ↗
                 </a>
                 <a
-                  href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Tipo S10 por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
+                  href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Latam (S10 Perú y estándares por país) por Yape / Plin (S/ 70). Adjunto mi comprobante al 51 993147501.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1.5 shadow-md hover:scale-[1.02]"
@@ -400,7 +406,7 @@ export default function Home() {
               </div>
 
               <a
-                href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Tipo S10 (S/ 70 o $25 USD).")}`}
+                href={`https://wa.me/51993147501?text=${encodeURIComponent("Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Latam (S10 Perú y estándares por país) (S/ 70 o $25 USD).")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:scale-[1.02]"
@@ -1678,7 +1684,7 @@ export default function Home() {
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 leading-tight">
-                    Agentes de IA: Estados de Pago (Obra Privada), Valorizaciones Públicas, Metrados DWG a Excel, Visor 4D/5D, APUs S10 y Presto, Planos a DWG, Ingesta S10 y Primavera P6.
+                    Agentes de IA: Estados de Pago (Obra Privada), Valorizaciones Públicas, Metrados DWG a Excel, Visor 4D/5D, APUs Latam (S10 y estándares por país) y Presto, Planos a DWG, Ingesta S10 y Primavera P6.
                   </p>
                 </div>
                 <span className="material-symbols-outlined text-slate-500 group-hover:text-cyan-400 text-lg transition-colors">

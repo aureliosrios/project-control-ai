@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { consultoria, contactoConsultoria } from "@/lib/oferta";
+import EjemplosPresupuestoLatam from "../components/EjemplosPresupuestoLatam";
 
 const agentesEspecializados = [
   {
@@ -35,9 +36,9 @@ const agentesEspecializados = [
   },
   {
     id: "agente-s10",
-    nombre: "Agente de Presupuestos & APU Tipo S10",
-    especialidad: "Costos, Presupuestos y Fórmulas Polinómicas con IA",
-    tag: "COSTOS & S10",
+    nombre: "Agente de Presupuestos & APU Latam (S10 Perú y estándares por país)",
+    especialidad: "Presupuestos y APU por país: Perú (S10), Ecuador, Argentina, Chile, Bolivia, México y Guatemala",
+    tag: "COSTOS & LATAM",
     estado: "Publicado en YouTube",
     precioSoles: "S/ 70",
     precioDolares: "$25 USD",
@@ -54,11 +55,12 @@ const agentesEspecializados = [
     duracionVideo: "15 min",
     tiempoEntrega: "15 segundos",
     problema: "¿Pasas horas calculando rendimientos, cuadrillas y transcribiendo precios en hojas de cálculo propensas a errores y alucinaciones de LLMs?",
-    solucion: "Ingesta determinista de expedientes (PDF/Excel), construcción de Cerebro Digital con Grafo de 1,486 nodos, evaluación de 10 compuertas (G1-G10) y fórmula polinómica conforme al D.S. 011-79-VC.",
-    entregable: "Carpeta autocontenida con libro Excel S10 de fórmulas vivas (openpyxl), budget_result.json, Wiki técnica navegable, grafo integrado y verificación matemática SHA-256.",
+    solucion: "Tenemos presupuestos para Perú tipo S10 y presupuestos en el estándar de otros países (Ecuador, Argentina, Chile, Bolivia, México y Guatemala), cada uno con las hojas, columnas, estructura del APU, impuestos y reajuste de precios de su país. Puedes ejecutarlo solo con los metrados (presupuesto básico o genérico) o con expediente técnico, memoria descriptiva, especificaciones y fichas técnicas, y cotizaciones de proveedores: cuanta más información agregues, más consistentes serán los análisis de precios unitarios. Incluye ingesta determinista de expedientes (PDF/Excel), Cerebro Digital con grafo y evaluación de 10 compuertas (G1-G10).",
+    entregable: "Carpeta autocontenida con libro Excel de fórmulas vivas en el formato del país elegido, budget_result.json, Wiki técnica navegable, grafo integrado y verificación matemática SHA-256.",
+    ejemplosLatam: true,
     videoId: "rK4FQC59Ojc",
     tiktokUrl: "https://vt.tiktok.com/ZSg5CFDGH/",
-    whatsappMsg: "Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Tipo S10 (S/ 70 PEN / $25 USD). Adjunto mi comprobante de pago."
+    whatsappMsg: "Hola Ing. Aurelio, deseo adquirir el Agente de Presupuestos & APU Latam (S10 Perú y estándares por país) (S/ 70 PEN / $25 USD). Adjunto mi comprobante de pago."
   },
   {
     id: "agente-presto",
@@ -802,6 +804,7 @@ function ServiciosContent() {
                                   {agente.solucion}
                                 </p>
                                 <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-white">Entregable:</strong> {agente.entregable}</p>
+                                {agente.ejemplosLatam && <EjemplosPresupuestoLatam compacto />}
 
                                 {/* Enlace para canjear clave de descarga */}
                                 <div className="text-xs text-slate-400 flex items-center gap-1.5 pt-1">

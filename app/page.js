@@ -318,7 +318,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Agente 2: Presupuestos & APU Tipo S10 */}
+        {/* Agente 2: Presupuestos & APU Latam (S10 Perú y estándares por país) */}
         <div className="p-8 sm:p-12 rounded-[40px] bg-gradient-to-br from-[#171a1e] via-slate-900 to-[#14161a] border-2 border-emerald-500/50 shadow-[0_0_50px_rgba(16,185,129,0.15)] relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 blur-[90px] pointer-events-none" />
 
@@ -342,10 +342,15 @@ export default function Home() {
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Genera el presupuesto con análisis de precios unitarios (APU) en Excel con fórmulas vivas, en el formato de cada país: <strong>Perú tipo S10</strong> y los estándares de <strong>Ecuador, Argentina, Chile, Bolivia, México y Guatemala</strong>, con las hojas, encabezados, estructura del APU, impuestos y reajuste propios de cada uno.</p>
+                El entregable principal es un <strong>Excel editable con fórmulas vivas y la estructura del país elegido</strong>: <strong>Perú conserva el formato tipo S10</strong> y también hay formatos para <strong>Ecuador, Argentina, Chile, Bolivia, México y Guatemala</strong> (hojas, columnas, estructura del APU, impuestos y reajuste propios de cada país).
+              </p>
 
               <p className="text-slate-300 text-sm leading-relaxed">
-                Funciona con la información que tengas: puedes partir <strong>solo con los metrados</strong> y obtener un presupuesto básico o genérico. Si además aportas el <strong>expediente técnico, la memoria descriptiva, las especificaciones y fichas técnicas, y cotizaciones de proveedores</strong>, el agente los usa como sustento: cuanta más información entregues, más consistentes serán los análisis de precios unitarios. No es obligatorio contar con el expediente completo.
+                Con <strong>solo metrados</strong> puedes generar un <strong>presupuesto preliminar</strong>. Para afinar los APU, agrega las <strong>especificaciones, el expediente técnico y cotizaciones de proveedores</strong>. <strong>Nota:</strong> Presupuestos &amp; APU Latam genera el presupuesto en Excel; si deseas cargarlo en el software S10, para eso está el agente separado de <strong>Ingesta a S10</strong>. Revisa los{" "}
+                <Link href="/servicios?tab=agentes#agentes" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200 font-semibold">
+                  ejemplos descargables por país en el catálogo
+                </Link>{" "}
+                o descárgalos aquí abajo:
               </p>
 
               <EjemplosPresupuestoLatam />

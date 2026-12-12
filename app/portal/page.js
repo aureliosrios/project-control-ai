@@ -317,6 +317,9 @@ export default function StudentPortal() {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "");
       
+    if (name.includes("taller 4h")) {
+      return "TALLER_AGENTES_4H";
+    }
     if (edicion.includes("15/11") || name.includes("cronograma de obra") || name.includes("planificacion de obras")) {
       return "AGENTE_PPTO_CRONO";
     }
@@ -336,6 +339,12 @@ export default function StudentPortal() {
   };
 
   const activeZoomSessions = [
+    {
+      courseKey: "TALLER_AGENTES_4H",
+      zoomUrl: "https://us06web.zoom.us/j/86493875639?pwd=dtXMceo0dLdz3lggbgQscDt0cEcURa.1",
+      title: "Taller 4h: Cómo Crear tus Propios Agentes de IA (Sábado 12 de Diciembre)",
+      message: "¡El taller está en vivo! Toca el botón de abajo para ingresar a la sala de Zoom."
+    },
     {
       courseKey: "AGENTE_PPTO_CRONO",
       zoomUrl: "https://us06web.zoom.us/j/85450009166?pwd=tbpSbBcUU9Jba9SJydwas2KwD3bKe8.1",

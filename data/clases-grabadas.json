@@ -1,4 +1,17 @@
 {
+  "TALLER_AGENTES_4H": {
+    "name": "Taller 4h: Cómo Crear tus Propios Agentes de IA (Sábado 12 de Diciembre)",
+    "lessons": [
+      {
+        "id": "gZNHL8Uwx_8",
+        "num": "01",
+        "status": "OCULTA",
+        "title": "Taller 4h: Cómo Crear tus Propios Agentes de IA (12/12/2026)",
+        "desc": "Clase en vivo del sábado 12 de diciembre de 2026, de 7:00 p. m. a 11:00 p. m. (hora de Perú), del Taller 4h: Cómo Crear tus Propios Agentes de IA. Project Control AI.",
+        "resources": []
+      }
+    ]
+  },
   "AGENTE_PPTO_CRONO": {
     "name": "Agentes de IA: Presupuesto y Cronograma de Obra (Domingos 3pm a 6pm)",
     "lessons": [

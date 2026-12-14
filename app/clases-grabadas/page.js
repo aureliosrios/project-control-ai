@@ -214,7 +214,7 @@ export default function ClasesGrabadas() {
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  {c.key === "AGENTE_PPTO_CRONO" ? "Agentes de IA: Presupuesto y Cronograma de Obra" : c.key === "AGENTE_PPTO_PROG" ? "Agente de IA: Presupuesto y programación" : c.key === "AGENTES_IA_TARDE" ? "Agentes de IA (Grupo Tarde: 3pm - 6pm)" : c.key === "AGENTES_IA" ? "Agentes de IA: Presupuestos, EETT y Cronogramas (Grupo Mañana)" : c.key === "AE" ? "Automatización de Obras con Agentes de IA (Ingeniería Aumentada)" : c.key === "GIP" ? "Gestión de Construcción con IA (El Despertar Digital)" : c.key === "AUT_CONST" ? "Automatización y Soluciones de IA para la Gestión de Construcción" : "Licitaciones de Construcción con IA (Licitaciones Inteligentes)"}
+                  {c.key === "TALLER_AGENTES_4H" ? "Taller 4h: Cómo Crear tus Propios Agentes de IA" : c.key === "AGENTE_PPTO_CRONO" ? "Agentes de IA: Presupuesto y Cronograma de Obra" : c.key === "AGENTE_PPTO_PROG" ? "Agente de IA: Presupuesto y programación" : c.key === "AGENTES_IA_TARDE" ? "Agentes de IA (Grupo Tarde: 3pm - 6pm)" : c.key === "AGENTES_IA" ? "Agentes de IA: Presupuestos, EETT y Cronogramas (Grupo Mañana)" : c.key === "AE" ? "Automatización de Obras con Agentes de IA (Ingeniería Aumentada)" : c.key === "GIP" ? "Gestión de Construcción con IA (El Despertar Digital)" : c.key === "AUT_CONST" ? "Automatización y Soluciones de IA para la Gestión de Construcción" : "Licitaciones de Construcción con IA (Licitaciones Inteligentes)"}
                 </button>
               ))}
             </div>

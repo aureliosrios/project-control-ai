@@ -317,6 +317,9 @@ export default function StudentPortal() {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "");
       
+    if (name.includes("reunion prueba") || name.includes("prueba con fabricio")) {
+      return "PRUEBA_FABRICIO";
+    }
     if (name.includes("taller 4h")) {
       return "TALLER_AGENTES_4H";
     }
@@ -338,34 +341,46 @@ export default function StudentPortal() {
     return null;
   };
 
-  const activeZoomSessions = [
+  // Sesiones en vivo activas: soporta zoomUrl, meetUrl o ambas (el alumno ve la(s) opción(es) configurada(s)).
+  const activeLiveSessions = [
+    {
+      courseKey: "PRUEBA_FABRICIO",
+      platform: "meet",
+      meetUrl: "https://meet.google.com/qvj-wczm-zky",
+      title: "Reunión prueba con Fabricio (Lunes 14 de Dic · 3:30 PM - 4:30 PM)",
+      message: "Sesión de prueba en Google Meet. Toca el botón de abajo para ingresar a la sala."
+    },
     {
       courseKey: "TALLER_AGENTES_4H",
+      platform: "zoom",
       zoomUrl: "https://us06web.zoom.us/j/86493875639?pwd=dtXMceo0dLdz3lggbgQscDt0cEcURa.1",
       title: "Taller 4h: Cómo Crear tus Propios Agentes de IA (Sábado 12 de Diciembre)",
-      message: "¡El taller está en vivo! Toca el botón de abajo para ingresar a la sala de Zoom."
+      message: "¡El taller está en vivo! Toca el botón de abajo para ingresar a la sala."
     },
     {
       courseKey: "AGENTE_PPTO_CRONO",
+      platform: "zoom",
       zoomUrl: "https://us06web.zoom.us/j/85450009166?pwd=tbpSbBcUU9Jba9SJydwas2KwD3bKe8.1",
       title: "Agentes de IA: Presupuesto y Cronograma de Obra (Turno Tarde: 03:00 PM - 06:00 PM)",
       message: "¡Hoy inicia tu curso! La sesión sincrónica está activa (3:00 p.m. a 6:00 p.m.). Toca el botón de abajo para ingresar a tu clase de hoy."
     },
     {
       courseKey: "AGENTES_IA",
+      platform: "zoom",
       zoomUrl: "https://us06web.zoom.us/j/84609995401?pwd=mrbaCGEiPvc7Aa5XlAcpnDNICMMuwt.1",
       title: "Agentes de IA: Presupuestos, EETT y Cronogramas (Turno Mañana: 10:00 AM - 01:00 PM)",
-      message: "¡La clase sincrónica está en vivo! Toca el botón para ingresar a la sala de Zoom."
+      message: "¡La clase sincrónica está en vivo! Toca el botón para ingresar a la sala."
     },
     {
       courseKey: "AGENTES_IA_TARDE",
+      platform: "zoom",
       zoomUrl: "https://us06web.zoom.us/j/85951795621?pwd=naEJFAWPk1PbPr2AaHLpCXQLG10msb.1",
       title: "Agentes de IA: Presupuestos, EETT y Cronogramas (Turno Tarde: 03:00 PM - 06:00 PM)",
       message: "¡Hoy inicia tu curso! La sesión sincrónica está activa (3:00 p.m. a 6:00 p.m.). Toca el botón de abajo para ingresar a tu clase de hoy."
     }
   ];
 
-  const studentZoomSessions = activeZoomSessions.filter(session => 
+  const studentLiveSessions = activeLiveSessions.filter(session => 
     matriculas.some(m => !m.accessExpired && getCourseKey(m.curso, m.edicion_curso) === session.courseKey)
   );
 
@@ -446,9 +461,12 @@ export default function StudentPortal() {
                 </div>
               </section>
 
-              {/* Acceso Directo Zoom Dinámico */}
-              {studentZoomSessions.map((session, idx) => (
-                <section key={idx} className="relative overflow-hidden rounded-[40px] border border-cyan-500/30 bg-gradient-to-br from-cyan-500/20 to-transparent p-8">
+              {/* Acceso Directo Sala en Vivo (Zoom / Google Meet) */}
+              {studentLiveSessions.map((session, idx) => {
+                const showZoom = Boolean(session.zoomUrl) && (!session.platform || session.platform === "zoom" || session.platform === "both");
+                const showMeet = Boolean(session.meetUrl) && (!session.platform || session.platform === "meet" || session.platform === "both");
+                return (
+                  <section key={idx} className="relative overflow-hidden rounded-[40px] border border-cyan-500/30 bg-gradient-to-br from-cyan-500/20 to-transparent p-8">
                     <div className="relative z-50 space-y-6">
                       <div className="flex items-center gap-2">
                         <span className="flex h-3 w-3 relative">
@@ -463,18 +481,34 @@ export default function StudentPortal() {
                         <p className="text-slate-400 text-sm mt-2 max-w-sm">{session.message}</p>
                       </div>
 
-                      <a 
-                        href={session.zoomUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-4 w-full md:w-auto bg-white text-black px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-cyan-400 transition-all shadow-[0_0_50px_rgba(255,255,255,0.2)] active:scale-95 cursor-pointer"
-                      >
-                        INGRESAR A ZOOM AHORA
-                        <span className="material-symbols-outlined">open_in_new</span>
-                      </a>
+                      <div className="flex flex-wrap gap-4">
+                        {showZoom && (
+                          <a 
+                            href={session.zoomUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-4 w-full md:w-auto bg-white text-black px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-cyan-400 transition-all shadow-[0_0_50px_rgba(255,255,255,0.2)] active:scale-95 cursor-pointer"
+                          >
+                            INGRESAR A ZOOM AHORA
+                            <span className="material-symbols-outlined">open_in_new</span>
+                          </a>
+                        )}
+                        {showMeet && (
+                          <a 
+                            href={session.meetUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-4 w-full md:w-auto bg-emerald-400 text-black px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-emerald-300 transition-all shadow-[0_0_50px_rgba(16,185,129,0.25)] active:scale-95 cursor-pointer"
+                          >
+                            INGRESAR A GOOGLE MEET AHORA
+                            <span className="material-symbols-outlined">video_call</span>
+                          </a>
+                        )}
+                      </div>
                     </div>
-                </section>
-              ))}
+                  </section>
+                );
+              })}
             </div>
 
             {/* Columna Derecha */}
@@ -505,7 +539,7 @@ export default function StudentPortal() {
                   <h3 className="text-xs font-black uppercase tracking-widest">Soporte Técnico</h3>
                 </div>
                 <p className="text-slate-400 text-[11px] leading-relaxed mb-6 italic">
-                  &ldquo;Si tienes problemas con el acceso a Zoom o tus certificados, escríbenos directamente.&rdquo;
+                  &ldquo;Si tienes problemas con el acceso a tus clases en vivo o tus certificados, escríbenos directamente.&rdquo;
                 </p>
                 <button className="w-full py-4 bg-cyan-500/20 border border-cyan-500/40 rounded-xl text-[10px] font-black uppercase tracking-widest text-cyan-400 hover:bg-cyan-500/30 transition-all">
                   Contactar por WhatsApp

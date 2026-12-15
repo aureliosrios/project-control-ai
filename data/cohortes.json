@@ -28,5 +28,10 @@
     "curso": "Presupuestos y Planificación de Obras con IA",
     "edicion": "15/11/2026",
     "courseKey": "AGENTE_PPTO_CRONO"
+  },
+  {
+    "curso": "Reunión prueba con Fabricio",
+    "edicion": "14/12/2026",
+    "courseKey": "PRUEBA_FABRICIO"
   }
 ]

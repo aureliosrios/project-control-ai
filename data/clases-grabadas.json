@@ -1,4 +1,41 @@
 {
+  "PRUEBA_FABRICIO": {
+    "name": "Reunión prueba con Fabricio (Lunes 14 de Diciembre)",
+    "lessons": [
+      {
+        "id": "bGWbfz5ktBs",
+        "num": "01",
+        "status": "OCULTA",
+        "title": "Prueba Meet 01: zmn-iacy-grc (14/12/2026 15:03)",
+        "desc": "Grabación de prueba Google Meet zmn-iacy-grc del 14/12/2026 15:03 GMT-5.",
+        "resources": []
+      },
+      {
+        "id": "vGaGYGDuym4",
+        "num": "02",
+        "status": "OCULTA",
+        "title": "Prueba Meet 02: qvj-wczm-zky (14/12/2026 15:37)",
+        "desc": "Grabación de prueba Google Meet qvj-wczm-zky del 14/12/2026 15:37 GMT-5.",
+        "resources": []
+      },
+      {
+        "id": "yb-Qb8wa3ho",
+        "num": "03",
+        "status": "OCULTA",
+        "title": "Prueba Meet 03: qvj-wczm-zky (14/12/2026 15:39)",
+        "desc": "Grabación de prueba Google Meet qvj-wczm-zky del 14/12/2026 15:39 GMT-5.",
+        "resources": []
+      },
+      {
+        "id": "qaso8Tt0veU",
+        "num": "04",
+        "status": "OCULTA",
+        "title": "Prueba Meet 04: qvj-wczm-zky (14/12/2026 16:44)",
+        "desc": "Grabación de prueba Google Meet qvj-wczm-zky del 14/12/2026 16:44 GMT-5.",
+        "resources": []
+      }
+    ]
+  },
   "TALLER_AGENTES_4H": {
     "name": "Taller 4h: Cómo Crear tus Propios Agentes de IA (Sábado 12 de Diciembre)",
     "lessons": [

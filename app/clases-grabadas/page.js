@@ -21,6 +21,9 @@ const getCourseKey = (dbCursoName, edicionCurso = "") => {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
     
+  if (name.includes("reunion prueba") || name.includes("prueba con fabricio")) {
+    return "PRUEBA_FABRICIO";
+  }
   if (edicion.includes("15/11") || name.includes("cronograma de obra") || name.includes("planificacion de obras")) {
     return "AGENTE_PPTO_CRONO";
   }

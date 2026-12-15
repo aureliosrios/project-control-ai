@@ -1,33 +1,37 @@
 ---
 name: pcai-ops-multimedia-clases
-description: Descarga grabaciones de Zoom, las sube a YouTube en modo oculto (unlisted) con protocolo reanudable y las publica en el portal de clases grabadas.
+description: Descarga grabaciones de Zoom o Google Meet (Google Drive), las sube a YouTube en modo oculto (unlisted) con protocolo reanudable y las publica en el portal de clases grabadas.
 ---
 
-# Flujo Multimedia: Zoom ➡️ YouTube ➡️ Portal de Alumnos
+# Flujo Multimedia: Zoom / Google Meet ➡️ YouTube ➡️ Portal de Alumnos
 
-Este asistente automatiza el pipeline de procesamiento de clases sincrónicas desde su grabación en Zoom hasta su publicación en el portal privado del alumno.
+Este asistente automatiza el pipeline de procesamiento de clases sincrónicas desde su grabación en Zoom o Google Meet (carpeta `Meet Recordings` en Google Drive) hasta su publicación en el portal privado del alumno.
 
 ## Requisitos de Entorno
 
 Desde `D:\Project Control AI\Administración de datos`:
-- Credenciales en `.env`: `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`.
-- Token de YouTube OAuth: `token_youtube.json` (si expiró o no existe, ejecutar `python admin-ops/scripts/auth_youtube.py`).
+- Para Zoom: credenciales en `.env`: `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`.
+- Para Google Meet y YouTube: token OAuth `token_youtube.json` con scopes de YouTube y `drive.readonly` (si expiró o falta el permiso de Drive, ejecutar `python admin-ops/scripts/auth_youtube.py` y asegurarse de tener **Google Drive API** habilitada en Google Cloud Console).
 
 ## Procedimiento Paso a Paso
 
-### 1. Listar y Seleccionar Grabación de Zoom
-Consultar las grabaciones disponibles en el rango de fechas (máximo 28 días):
+### 1. Listar y Seleccionar Grabación (Zoom o Google Meet)
+Consultar las grabaciones disponibles en el rango de fechas (máximo 29 días):
 ```bash
-python admin-ops/media.py list --from 2026-09-01 --to 2026-09-21
+# Desde Zoom (por defecto)
+python admin-ops/media.py list --source zoom --from 2026-09-01 --to 2026-09-21
+
+# Desde Google Meet (Google Drive -> Meet Recordings)
+python admin-ops/media.py list --source meet --from 2026-09-01 --to 2026-09-21
 ```
-Identificar el `uuid` de la reunión y el `id` del archivo MP4 (`recording_files`).
+Identificar el `uuid` de la reunión (`--meeting`, opcional en `--source meet`) y el `id` del archivo MP4 (`recording_files`).
 
 ### 2. Preparar el Trabajo Atómico (`prepare`)
 Generar la tarjeta del trabajo en `admin-ops/jobs/<id>.json`:
 ```bash
 python admin-ops/media.py prepare \
+  --source meet \
   --from 2026-09-01 --to 2026-09-21 \
-  --meeting "<MEETING_UUID>" \
   --recording "<RECORDING_ID>" \
   --course "Agentes de IA: Presupuestos, EETT y Cronogramas" \
   --edition "20/09/2026 - Tarde" \

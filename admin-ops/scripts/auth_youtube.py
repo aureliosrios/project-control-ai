@@ -3,7 +3,8 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 
 YOUTUBE_SCOPE = [
     "https://www.googleapis.com/auth/youtube.upload",
-    "https://www.googleapis.com/auth/youtube"
+    "https://www.googleapis.com/auth/youtube",
+    "https://www.googleapis.com/auth/drive.readonly",
 ]
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CLIENT_SECRETS_FILE = os.path.join(BASE_DIR, "client_secrets.json")

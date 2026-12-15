@@ -317,9 +317,6 @@ export default function StudentPortal() {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "");
       
-    if (name.includes("reunion prueba") || name.includes("prueba con fabricio")) {
-      return "PRUEBA_FABRICIO";
-    }
     if (name.includes("taller 4h")) {
       return "TALLER_AGENTES_4H";
     }
@@ -343,13 +340,6 @@ export default function StudentPortal() {
 
   // Sesiones en vivo activas: soporta zoomUrl, meetUrl o ambas (el alumno ve la(s) opción(es) configurada(s)).
   const activeLiveSessions = [
-    {
-      courseKey: "PRUEBA_FABRICIO",
-      platform: "meet",
-      meetUrl: "https://meet.google.com/qvj-wczm-zky",
-      title: "Reunión prueba con Fabricio (Lunes 14 de Dic · 3:30 PM - 4:30 PM)",
-      message: "Sesión de prueba en Google Meet. Toca el botón de abajo para ingresar a la sala."
-    },
     {
       courseKey: "TALLER_AGENTES_4H",
       platform: "zoom",

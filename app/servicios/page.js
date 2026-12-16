@@ -10,7 +10,7 @@ const agentesEspecializados = [
   {
     id: "agente-4d5d",
     nombre: "Agente de Planeamiento de Obra 4D y 5D",
-    especialidad: "Planeamiento BIM 4D/5D, Curva S y Visor Web 3D",
+    especialidad: "Planeamiento BIM 4D/5D (Proyectos Verticales y Horizontales), Curva S y Visor Web 3D",
     tag: "BIM 4D/5D & THREE.JS",
     estado: "Publicado en YouTube",
     precioSoles: "S/ 70",
@@ -28,8 +28,8 @@ const agentesEspecializados = [
     duracionVideo: "14 min",
     tiempoEntrega: "45 segundos",
     problema: "¿Tu proyecto no fue modelado en Revit y necesitas coordinar planos 2D en CAD, cronogramas de cientos de tareas y presupuestos desvinculados sin poder visualizar la obra en el tiempo?",
-    solucion: "Si tu proyecto no fue configurado con Revit, este agente es la solución para tener un visor 3D vinculado al presupuesto y al cronograma como en aplicativos de última generación (Revit, Navisworks). Convierte tus planos en 2D (DWG/DXF) + presupuesto + cronograma (P6/MSP) en un visor 3D totalmente interactivo donde puedes hacer un recorrido virtual, con semáforo constructivo, Curva S y Lookahead.",
-    entregable: "Visor 3D interactivo en HTML/Three.js autocontenido con recorrido virtual, simulación temporal 4D, panel de costos 5D (EVM), Curva S y Lookahead a 4 semanas.",
+    solucion: "Si tu proyecto no fue configurado con Revit, ahora cuentas con dos agentes especializados para obtener un visor 3D vinculado al presupuesto y al cronograma (P6/MSP) como en aplicativos de última generación (Revit, Navisworks): (1) Agente para Proyectos Verticales (edificaciones y plantas por niveles) y (2) Agente para Proyectos Horizontales (obras lineales), que integra un visor de todo el proyecto horizontal donde la cámara se mueve dinámicamente de acuerdo con la influencia e incidencia de las actividades que se están ejecutando, con semáforo constructivo, Curva S y Lookahead.",
+    entregable: "Dos agentes especializados (Proyectos Verticales y Proyectos Horizontales) con Visor 3D interactivo en HTML/Three.js autocontenido: recorrido virtual, cámara dinámica guiada por influencia e incidencia de actividades en proyectos horizontales, simulación temporal 4D, panel de costos 5D (EVM), Curva S y Lookahead a 4 semanas.",
     videoId: "skWw6d2JAes",
     tiktokUrl: "https://vt.tiktok.com/ZSgyYmMFX/",
     whatsappMsg: "Hola Ing. Aurelio, deseo adquirir el Agente de Planeamiento de Obra 4D y 5D (S/ 70 PEN / $25 USD). Adjunto mi comprobante de pago."

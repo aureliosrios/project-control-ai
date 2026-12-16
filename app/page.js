@@ -201,7 +201,7 @@ export default function Home() {
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                ¿Tu proyecto no fue configurado con Revit? Este agente convierte tus <strong>planos en 2D (DWG/DXF) + presupuesto + cronograma</strong> en un <strong>Visor Web 3D totalmente interactivo</strong> vinculado al costo y al tiempo —como en aplicativos de última generación (Revit, Navisworks)— donde puedes hacer un <strong>recorrido virtual</strong> con semáforo temporal 4D, panel de costos 5D (EVM), Curva S y Lookahead a 4 semanas.
+                ¿Tu proyecto no fue configurado con Revit? Ahora incluye <strong>dos agentes especializados</strong> —uno para <strong>proyectos verticales</strong> y otro para <strong>proyectos horizontales</strong>— que convierten tus <strong>planos en 2D (DWG/DXF) + presupuesto + cronograma</strong> en un <strong>Visor Web 3D totalmente interactivo</strong> (como Revit o Navisworks). En el agente de <strong>proyectos horizontales</strong> dispones de un visor integral de todo el trazado donde la cámara se mueve dinámicamente según la influencia e incidencia de las actividades en ejecución, además de semáforo temporal 4D, panel de costos 5D (EVM), Curva S y Lookahead a 4 semanas.
               </p>
 
               {/* Caja de Inversión y Medios de Pago */}

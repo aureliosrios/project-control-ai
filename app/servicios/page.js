@@ -333,6 +333,34 @@ const agentesEspecializados = [
     whatsappMsg: "Hola Ing. Aurelio, deseo adquirir el Agente de Consultas de Obra & Calidad QA/QC (Cerebro Digital) (S/ 70 PEN / $25 USD). Adjunto mi comprobante de pago."
   },
   {
+    id: "agente-licitaciones-propuestas",
+    nombre: "Agente de Licitaciones y Propuestas Técnicas Multiagénticas (Cerebro Digital)",
+    especialidad: "Acondicionamiento de Bases, Cerebro Digital, Sobre N.° 1 Técnico, Auditoría de Controles y Consistencia Económica",
+    tag: "LICITACIONES · PROPUESTAS · CEREBRO DIGITAL",
+    estado: "Publicado en YouTube",
+    precioSoles: "S/ 70",
+    precioDolares: "$25 USD",
+    yape: "51 993147501",
+    paypalUrl: "https://paypal.me/ProjectControlAI/25USD",
+    theme: {
+      border: "border-amber-500/40 hover:border-amber-400",
+      bg: "bg-slate-900/60",
+      badge: "bg-red-950 text-red-300 border border-red-500/40 font-bold",
+      pill: "bg-slate-800/80 text-amber-400 border border-amber-800/60",
+      btn: "bg-red-600 hover:bg-red-500 text-white"
+    },
+    icono: "gavel",
+    duracionVideo: "11 min",
+    tiempoEntrega: "3 fases automatizadas",
+    problema: "¿Te enfrentas a bases de licitación, EETT, planos, metrados y documentos de empresa en decenas de PDF, Word y Excel, con riesgo de omitir requisitos, filtrar precios en el Sobre N.° 1 o presentar desfases entre el plazo del cronograma y los gastos generales?",
+    solucion: "Opera en 3 fases ordenadas convirtiendo automáticamente en ambas corridas todos los PDF, Word y Excel a formato ligero (.md y .json) sin alterar los archivos originales. Fase 1 (Acondicionamiento): indexa 01_CONVOCANTE, construye el Cerebro Digital v1, crea las 7 carpetas operativas de 02_POSTOR y detecta si el convocante entregó metrados. Fase 2 (Llenado Acompañado): clasifica la documentación del postor garantizando separación estricta entre Sobre N.° 1 (técnico sin precios) y Sobre N.° 2 (económico) con semáforo de completitud. Fase 3 (Cerebro Digital v2 y Propuesta Final): cruza bases contra oferta, audita controles administrativos, técnicos, de planeamiento, económicos y contractuales, y redacta la Propuesta Técnica Consolidada junto al Informe de Consideraciones y Mejoras.",
+    entregable: "Cerebro Digital v1/v2 (fuentes ligeras .md/.json, grafo e índice trazable), Índice y Plan de Llenado del Postor, Estado de Acondicionamiento, Propuesta Técnica Consolidada (Sobre N.° 1) e Informe de Consideraciones y Mejoras en Markdown, Word (.docx) y PDF.",
+    videoId: "z-GSEKvbCc8",
+    alcanceVideoId: "VVRAYDzXcqQ",
+    duracionAlcance: "3 min",
+    whatsappMsg: "Hola Ing. Aurelio, deseo adquirir el Agente de Licitaciones y Propuestas Técnicas Multiagénticas (Cerebro Digital) (S/ 70 PEN / $25 USD). Adjunto mi comprobante de pago."
+  },
+  {
     id: "agente-lps",
     nombre: "Agente de Lookahead desde Primavera P6 (.XER), MS Project (.MPP) y Excel",
     especialidad: "Lookahead Planning, Last Planner System & Control Semanal",
@@ -888,6 +916,17 @@ function ServiciosContent() {
                                       </svg>
                                       TikTok (Alcance)
                                     </Link>
+                                  ) : agente.alcanceVideoId ? (
+                                    <a
+                                      href={`https://www.youtube.com/watch?v=${agente.alcanceVideoId}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="flex-1 px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] uppercase tracking-wider text-center transition-all flex items-center justify-center gap-1 shadow-md hover:scale-[1.02]"
+                                      title="YouTube: Alcance general y configuración del agente"
+                                    >
+                                      <span className="material-symbols-outlined text-sm">play_circle</span>
+                                      Alcance ({agente.duracionAlcance || "YouTube"})
+                                    </a>
                                   ) : (
                                     <span className="flex-1 px-3 py-2.5 rounded-xl bg-slate-900/90 text-slate-500 font-bold text-[11px] uppercase tracking-wider text-center flex items-center justify-center border border-slate-800">
                                       TikTok Pronto
@@ -1233,6 +1272,17 @@ function ServiciosContent() {
                   {selectedVideo.entregable}
                 </div>
                 <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                  {selectedVideo.alcanceVideoId && (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${selectedVideo.alcanceVideoId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <span className="material-symbols-outlined text-sm">play_circle</span>
+                      Alcance y Configuración
+                    </a>
+                  )}
                   {selectedVideo.tiktokUrl && (
                     <Link
                       href={selectedVideo.tiktokUrl}

@@ -378,12 +378,12 @@ const agentesEspecializados = [
       btn: "bg-red-600 hover:bg-red-500 text-white"
     },
     icono: "fact_check",
-    duracionVideo: "9 min",
+    duracionVideo: "8 min",
     tiempoEntrega: "15 segundos",
     problema: "¿Pasas horas convirtiendo cronogramas de Primavera P6 (.xer), MS Project (.mpp) o Excel en un Lookahead semanal, ajustando feriados por país, calendarios de obra y calculando el PPC manualmente?",
     solucion: "Lee directamente archivos Primavera P6 (.xer), MS Project (.mpp) y Excel (planeamiento o seguimiento con Línea Base 0 y fechas reales). Configura de forma guiada el país del proyecto para feriados oficiales, calendario laboral (6 o 7 días), fecha de corte y branding corporativo (logotipo y colores), ejecutando 11 revisiones automáticas de calidad antes de entregar el resultado.",
     entregable: "Libro Excel formulado con Dashboard principal de KPIs, Lookahead Lean (arquitectura de 3 filas y distribución temporal), Plan Semanal con cálculo automático de PPC, Histórico de PPC, Matriz de Restricciones sugerida por IA, Parámetros y archivo JSON estructurado.",
-    videoId: "-fOxAm_LJhg",
+    videoId: "xJb1rFmCsbI",
     whatsappMsg: "Hola Ing. Aurelio, deseo adquirir el Agente de Lookahead desde Primavera P6 (.XER), MS Project (.MPP) y Excel (S/ 70 PEN / $25 USD). Adjunto mi comprobante de pago."
   },
   {

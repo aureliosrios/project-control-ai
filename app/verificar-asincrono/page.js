@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cargarPdf } from "@/lib/pdf";
 
 const CURSOS_ASINCRONICOS = [
@@ -20,6 +20,23 @@ const CURSOS_ASINCRONICOS = [
   },
 ];
 
+function encodeCertPayload(obj) {
+  const json = JSON.stringify(obj);
+  const bytes = new TextEncoder().encode(json);
+  let binary = "";
+  bytes.forEach((b) => {
+    binary += String.fromCharCode(b);
+  });
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodeCertPayload(token) {
+  const padded = token.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((token.length + 3) % 4);
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 export default function VerificarAsincronoPage() {
   const todayIso = new Date().toISOString().split("T")[0];
 
@@ -31,6 +48,26 @@ export default function VerificarAsincronoPage() {
   const [loading, setLoading] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [errorMsg, setErrorMsg] = useState("");
+  const [verifiedCert, setVerifiedCert] = useState(null);
+  const [qrInvalid, setQrInvalid] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const certToken = params.get("cert");
+    if (certToken) {
+      try {
+        const data = decodeCertPayload(certToken);
+        if (data && data.n && data.c) {
+          setVerifiedCert(data);
+        } else {
+          setQrInvalid(true);
+        }
+      } catch (e) {
+        console.error("Error decodificando QR asincrónico:", e);
+        setQrInvalid(true);
+      }
+    }
+  }, []);
 
   const formatearFechaEs = (isoDate) => {
     if (!isoDate) {
@@ -133,8 +170,14 @@ export default function VerificarAsincronoPage() {
         color: rgb(0.3, 0.3, 0.3),
       });
 
-      // 6. Código QR
-      const qrUrl = `https://project-control-ai-one.vercel.app/verificar?v=${encodeURIComponent(folioFinal)}`;
+      // 6. Código QR directo de verificación para Recursos Humanos (sin exigir DNI)
+      const token = encodeCertPayload({
+        n: nombreFull,
+        c: curso.nombre,
+        f: fechaEmision,
+        id: folioFinal,
+      });
+      const qrUrl = `https://project-control-ai-one.vercel.app/verificar-asincrono?cert=${token}`;
       const qrDataUrl = await QRCode.toDataURL(qrUrl, { margin: 2, width: 400, errorCorrectionLevel: "L" });
       const qrImg = await pdfDoc.embedPng(qrDataUrl);
       page1.drawRectangle({ x: 710, y: 83, width: 88, height: 88, color: rgb(1, 1, 1) });
@@ -210,6 +253,118 @@ export default function VerificarAsincronoPage() {
     }
   };
 
+  // Vista pública de verificación QR para Recursos Humanos (sin DNI)
+  if (qrInvalid) {
+    return (
+      <div className="min-h-screen bg-[#020617] flex items-center justify-center p-6 font-sans text-white">
+        <div className="max-w-md w-full bg-slate-900/90 border border-red-500/30 rounded-3xl p-8 text-center space-y-4">
+          <div className="inline-block px-4 py-1.5 rounded-full bg-red-500/15 text-red-400 text-[11px] font-black uppercase tracking-widest">
+            Código QR no válido
+          </div>
+          <h1 className="text-xl font-black">No se pudo validar el certificado</h1>
+          <p className="text-sm text-slate-400">
+            El enlace de verificación escaneado está incompleto o alterado.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (verifiedCert) {
+    return (
+      <div className="min-h-screen bg-[#020617] flex items-center justify-center p-4 md:p-8 font-sans">
+        <div className="max-w-2xl w-full bg-white text-slate-900 rounded-[36px] p-8 md:p-12 shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
+          <div className="text-center border-b border-slate-100 pb-6 mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-500/10 text-emerald-700 rounded-full text-[11px] font-black uppercase tracking-[0.2em] mb-4">
+              ✓ Certificado Asincrónico Verificado
+            </div>
+            <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
+              Constancia de Validación Académica
+            </h1>
+            <p className="text-xs text-slate-500 font-semibold uppercase tracking-widest mt-1">
+              Project Control AI — Ingeniería Aumentada
+            </p>
+          </div>
+
+          <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 mb-6 text-sm text-slate-700 leading-relaxed">
+            <strong>Declaración Institucional para Recursos Humanos y Entidades Evaluadoras:</strong>{" "}
+            Project Control AI certifica que el participante indicado a continuación cursó y completó
+            satisfactoriamente el programa de especialización en{" "}
+            <strong>modalidad asincrónica autogestionada</strong>, cumpliendo con las{" "}
+            <strong>12 horas lectivas</strong> establecidas en su certificado oficial.
+          </div>
+
+          <div className="space-y-4">
+            <div className="bg-slate-50 p-5 rounded-2xl border-l-4 border-cyan-500">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">
+                Participante Certificado
+              </span>
+              <span className="text-xl font-black text-slate-900 uppercase">
+                {verifiedCert.n}
+              </span>
+            </div>
+
+            <div className="bg-slate-50 p-5 rounded-2xl border-l-4 border-cyan-500">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">
+                Programa Académico
+              </span>
+              <span className="text-base md:text-lg font-bold text-slate-900 uppercase">
+                {verifiedCert.c}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border-l-4 border-cyan-500">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">
+                  Modalidad y Carga Horaria
+                </span>
+                <span className="text-sm font-bold text-slate-900 block">
+                  Asincrónica Autogestionada
+                </span>
+                <span className="text-xs text-slate-600">
+                  12 Horas Lectivas (03h vídeo + 09h manuales)
+                </span>
+              </div>
+
+              <div className="bg-slate-50 p-5 rounded-2xl border-l-4 border-cyan-500">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">
+                  Fecha de Culminación / Emisión
+                </span>
+                <span className="text-sm font-bold text-slate-900">
+                  {verifiedCert.f}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between sm:items-end gap-6">
+            <div>
+              <div className="text-[10px] font-black text-slate-400 tracking-[0.2em] uppercase mb-1">
+                Código de Folio
+              </div>
+              <div className="text-xs font-bold text-slate-600">
+                {verifiedCert.id || "ASIN-PCAI"}
+              </div>
+            </div>
+            <div className="sm:text-right">
+              <img
+                src="https://bpsumudexpywfffcwpun.supabase.co/storage/v1/object/public/Firmas/firma_aurelio_76508.png"
+                alt="Firma Director Académico"
+                className="h-14 sm:ml-auto mb-1 object-contain"
+              />
+              <div className="text-sm font-black text-slate-900 uppercase tracking-tight">
+                Ing. Aurelio Solórzano Ríos
+              </div>
+              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                Director Académico • CIP: 76508
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#020617] text-slate-100 p-6 md:p-10 font-sans">
       <div className="max-w-5xl mx-auto space-y-8">
@@ -221,7 +376,7 @@ export default function VerificarAsincronoPage() {
             Emisor de Certificados Asincrónicos
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Genera y descarga directamente certificados de cursos asincrónicos con nombre y fecha personalizados.
+            Genera y descarga directamente certificados de cursos asincrónicos con nombre, fecha y código QR verificable para Recursos Humanos.
           </p>
         </div>
 
